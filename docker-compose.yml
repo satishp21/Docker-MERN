@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # MongoDB service
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  # Backend service
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/mernapp
+    depends_on:
+      - mongodb
+
+  # Frontend service
+  frontend:
+    build: ./frontend
+    ports:
+         - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
